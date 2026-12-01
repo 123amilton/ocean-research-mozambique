@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ocean Research Mozambique — a digital portfolio of oceanographic analyses, satellite observations and marine science in Mozambique.">
+  <meta name="theme-color" content="#062b45">
+  <title>Ocean Research Mozambique | Scientific Portfolio</title>
+  <style>
+    :root{
+      --navy:#062b45; --blue:#087eae; --cyan:#48c2d8; --pale:#eaf6fa;
+      --ink:#173247; --muted:#587184; --white:#fff; --line:#d8e8ee;
+      --shadow:0 18px 45px rgba(4,39,62,.12); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f7fbfd;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(6,43,69,.96);backdrop-filter:blur(12px);color:white;box-shadow:0 5px 24px rgba(0,0,0,.12)}
+    .nav{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--cyan),#087eae);display:grid;place-items:center;color:#052d47;font-size:20px}
+    .brand small{display:block;font-size:10px;letter-spacing:1.8px;font-weight:600;color:#b9eaf2}
+    .navlinks{display:flex;gap:21px;align-items:center;font-size:13px;font-weight:650}
+    .navlinks a{color:#e8f6fa;opacity:.9}.navlinks a:hover{color:var(--cyan)}
+    .menu-btn{display:none;border:1px solid #4b7288;background:transparent;color:white;border-radius:10px;padding:8px 12px;font-size:20px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(4,35,58,.96),rgba(4,68,94,.82)),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85') center/cover;color:white}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(117,225,237,.25);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 55px rgba(117,225,237,.05),0 0 0 110px rgba(117,225,237,.04)}
+    .hero-inner{max-width:1180px;margin:auto;padding:105px 24px 110px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9ee9f0;font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--cyan)}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:780px;margin:20px 0}
+    .hero p{font-size:18px;color:#d5eaf0;max-width:690px;margin:0 0 30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;font-weight:750;font-size:14px;transition:.2s}
+    .btn-primary{background:var(--cyan);color:#062b45}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #48c2d855}
+    .btn-outline{border:1px solid #a5dce6;color:white}.btn-outline:hover{background:#ffffff18}
+    .hero-note{margin-top:46px;color:#b7d6df;font-size:12px;letter-spacing:.4px}
+    .section{max-width:1180px;margin:auto;padding:82px 24px}
+    .section-head{max-width:720px;margin-bottom:35px}
+    .kicker{color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+    h2{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--navy);margin:9px 0 13px}
+    .section-head p{margin:0;color:var(--muted)}
+    .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+    .intro-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+    .intro-panel p{color:var(--muted);margin:0 0 14px}
+    .focus-card{min-height:310px;border-radius:var(--radius);padding:30px;color:white;background:linear-gradient(155deg,#0b789e,#062b45);position:relative;overflow:hidden}
+    .focus-card:after{content:"≈";position:absolute;font-size:240px;line-height:1;color:#ffffff12;right:8px;bottom:-65px}
+    .focus-card h3{font-size:24px;margin:0 0 12px;position:relative;z-index:1}
+    .focus-card p{color:#d0edf2;max-width:340px;position:relative;z-index:1}
+    .tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#dff6f8;color:#087e9e;font-size:11px;font-weight:800;margin:4px 5px 0 0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 8px 25px rgba(4,39,62,.045);transition:.2s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .icon{width:46px;height:46px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+    .card h3{color:var(--navy);font-size:19px;margin:0 0 9px}
+    .card p{font-size:14px;color:var(--muted);margin:0 0 15px}
+    .text-link{font-size:13px;color:var(--blue);font-weight:800}
+    .research{background:#edf7fa}
+    .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .research-card{background:white;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+    .research-visual{height:190px;background:linear-gradient(135deg,#073552,#087eae);display:flex;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden}
+    .research-visual.wave{background:linear-gradient(135deg,#073552,#1386a8)}
+    .research-visual.chl{background:linear-gradient(135deg,#07566b,#4c9d73)}
+    .visual-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;z-index:1}
+    .wave-lines{position:absolute;inset:0;opacity:.28;background:repeating-radial-gradient(ellipse at 20% 100%,transparent 0 18px,#a7f3f3 19px 20px,transparent 21px 38px)}
+    .chl-dots{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(#d5f4a5 2px,transparent 3px);background-size:27px 27px}
+    .research-body{padding:25px}
+    .research-body h3{margin:0 0 8px;color:var(--navy);font-size:21px}
+    .research-body p{color:var(--muted);font-size:14px}
+    .placeholder{border-left:3px solid #e5ae43;background:#fff8e8;color:#73551b;padding:11px 13px;font-size:12px;border-radius:0 9px 9px 0;margin-top:15px}
+    .data-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:stretch}
+    .data-copy{background:var(--navy);color:white;border-radius:var(--radius);padding:30px}
+    .data-copy h3{font-size:23px;margin:0 0 12px}.data-copy p{color:#c6dce5;font-size:14px}
+    .source-list{display:grid;gap:11px;margin-top:22px}
+    .source{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#ffffff0e;border:1px solid #ffffff1c;border-radius:12px;font-size:13px}
+    .source b{color:#9ee9f0}
+    .visual-box{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:25px}
+    .visual-box h3{margin:0;color:var(--navy)}
+    .chart-placeholder{height:210px;margin-top:18px;border-radius:12px;background:linear-gradient(180deg,#f2fbfd,#fff);border:1px dashed #9fc8d5;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:13px}
+    .references{background:#edf7fa}
+    .reference-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .reference{padding:18px;background:white;border:1px solid var(--line);border-radius:14px}
+    .reference b{display:block;color:var(--navy);margin-bottom:5px}.reference span{font-size:12px;color:var(--muted)}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+    .contact-panel{background:white;border:1px solid var(--line);padding:28px;border-radius:var(--radius)}
+    .contact-panel p{color:var(--muted);font-size:14px}
+    footer{background:#041f33;color:#c5dce5;padding:28px 24px}
+    .footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}
+    .backtop{color:#8ee1ec;font-weight:800}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;left:0;right:0;top:64px;background:#062b45;padding:18px 24px 24px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.intro-grid,.data-layout,.contact{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.reference-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.hero-inner{padding:75px 22px 82px}.section{padding:62px 20px}.cards,.research-grid,.reference-grid{grid-template-columns:1fr}.brand{font-size:13px}.hero p{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark">〰</span>
+        <span>OCEAN RESEARCH<small>MOZAMBIQUE</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#analyses">Analyses</a>
+        <a href="#data">Data & Visualisation</a><a href="#references">References</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Digital scientific portfolio · Oceanography</div>
+        <h1>Understanding the ocean through data.</h1>
+        <p>A digital space for presenting oceanographic analyses, satellite observations and environmental processes along the coast of Mozambique.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#analyses">Explore the analyses&nbsp; →</a>
+          <a class="btn btn-outline" href="#about">About this project</a>
+        </div>
+        <div class="hero-note">MOZAMBIQUE · MARINE SCIENCE · SATELLITE OCEANOGRAPHY</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <div class="kicker">01 / About</div>
+        <h2>Oceanographic research in Mozambique</h2>
+        <p>This website is a digital portfolio for communicating scientific work based on oceanographic data and observations.</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-panel">
+          <p>The portfolio focuses on the interpretation of ocean processes using satellite imagery, marine environmental datasets, maps and scientific visualisations. Particular attention is given to the central Mozambican coast and the Sofala Bank.</p>
+          <p>Each analysis will describe its scientific question, study area, data sources, processing approach, results and interpretation. Figures and conclusions will be added after the underlying datasets have been processed and checked.</p>
+          <span class="tag">Satellite observations</span><span class="tag">Physical oceanography</span><span class="tag">Ocean colour</span><span class="tag">Mozambique</span>
+        </div>
+        <div class="focus-card">
+          <h3>From observations to understanding</h3>
+          <p>Connecting oceanographic questions with reliable data, transparent methods and clear scientific communication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section research" id="analyses">
+      <div class="section-head">
+        <div class="kicker">02 / Scientific analyses</div>
+        <h2>Research topics</h2>
+        <p>Two initial analysis areas are proposed for the portfolio. Their results, maps and figures should be populated with the actual processed data.</p>
+      </div>
+      <div class="research-grid">
+        <article class="research-card">
+          <div class="research-visual wave"><div class="wave-lines"></div><span class="visual-label">Internal waves · SAR observations</span></div>
+          <div class="research-body">
+            <span class="kicker">Analysis 01</span>
+            <h3>Internal waves over the Sofala Bank</h3>
+            <p>Identification and characterisation of internal-wave surface signatures in Sentinel-1 SAR imagery, including crest positions and wavelength estimates.</p>
+            <p><b>Planned content:</b> study-area map, Sentinel-1 image, crest locations, wavelength calculations, methods and scientific interpretation.</p>
+            <div class="placeholder">Content to be completed with the selected Sentinel-1 scenes, verified crest coordinates and calculated results.</div>
+          </div>
+        </article>
+        <article class="research-card">
+          <div class="research-visual chl"><div class="chl-dots"></div><span class="visual-label">Ocean colour · Chlorophyll-a</span></div>
+          <div class="research-body">
+            <span class="kicker">Analysis 02</span>
+            <h3>Chlorophyll-a variability</h3>
+            <p>Exploration of surface chlorophyll-a concentration using satellite-derived ocean-colour products and daily marine datasets.</p>
+            <p><b>Planned content:</b> chlorophyll-a maps, temporal variability, comparison of wave and background areas, limitations and interpretation.</p>
+            <div class="placeholder">Content to be completed with the relevant Copernicus Marine or other validated chlorophyll-a products.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="section-head">
+        <div class="kicker">03 / Data and visualisation</div>
+        <h2>Evidence-led ocean science</h2>
+        <p>Datasets and visualisations will be documented so that visitors can understand where the data came from and how they were analysed.</p>
+      </div>
+      <div class="data-layout">
+        <div class="data-copy">
+          <h3>Data sources</h3>
+          <p>Potential sources for the analyses, subject to the product and variables selected for each study.</p>
+          <div class="source-list">
+            <div class="source"><span>🛰️</span><span><b>Copernicus Marine</b><br>Marine and ocean-colour products</span></div>
+            <div class="source"><span>🌍</span><span><b>European Space Agency</b><br>Sentinel satellite observations</span></div>
+            <div class="source"><span>🌡️</span><span><b>NOAA</b><br>Ocean and climate data resources</span></div>
+            <div class="source"><span>🌊</span><span><b>Argo</b><br>In-situ ocean observations</span></div>
+          </div>
+        </div>
+        <div class="visual-box">
+          <h3>Scientific figures and maps</h3>
+          <p style="color:var(--muted);font-size:14px">This area will display maps, time series, comparisons and other figures produced from the real datasets.</p>
+          <div class="chart-placeholder">Your validated map or graph will appear here.<br><br>Include units, colour scale, date, data source and figure caption.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section references" id="references">
+      <div class="section-head">
+        <div class="kicker">04 / Sources and references</div>
+        <h2>Data transparency and scientific references</h2>
+        <p>Every analysis should cite the exact dataset, product version, access date where relevant, and scientific literature used to support its interpretation.</p>
+      </div>
+      <div class="reference-grid">
+        <a class="reference" href="https://marine.copernicus.eu/" target="_blank" rel="noopener"><b>Copernicus Marine</b><span>Marine data products and documentation ↗</span></a>
+        <a class="reference" href="https://www.esa.int/" target="_blank" rel="noopener"><b>European Space Agency</b><span>Satellite missions and information ↗</span></a>
+        <a class="reference" href="https://www.noaa.gov/" target="_blank" rel="noopener"><b>NOAA</b><span>Ocean and atmospheric resources ↗</span></a>
+        <a class="reference" href="https://argo.ucsd.edu/" target="_blank" rel="noopener"><b>Argo Programme</b><span>Global in-situ ocean observations ↗</span></a>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:18px">The links above are institutional data-source portals, not citations for specific scientific findings. Add full bibliographic references to each published analysis.</p>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact">
+        <div>
+          <div class="kicker">05 / Author</div>
+          <h2>About the researcher</h2>
+          <p style="color:var(--muted)">This portfolio is prepared as an academic digital space for sharing oceanographic analyses and communicating research results.</p>
+        </div>
+        <div class="contact-panel">
+          <h3 style="margin:0;color:var(--navy)">Amilton Roberto Muhosse</h3>
+          <p>Oceanographic research portfolio<br>Universidade Eduardo Mondlane · Mozambique</p>
+          <p style="font-size:12px">Add an academic email address or professional profile here if you wish to make it public.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Ocean Research Mozambique · Academic digital portfolio</span>
+      <a class="backtop" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
